@@ -162,3 +162,12 @@ kept outside the app.
 ## Licence
 
 [MIT](LICENSE). The bundled fonts keep their own open licence, see [FONTS.md](assets/fonts/FONTS.md).
+
+## How this was built
+
+I designed this as a way to learn Python for security work and to practise the SOC
+loop: the lesson path, the nine attack cases, the detection exercises and the local
+code runner's safety model are mine. I used Claude (an AI assistant) as a coding pair
+to draft and refactor code and write the docs, and I reviewed and ran everything —
+the test suites (63 and 26 checks) pass, and the runner binds to localhost only. I
+can walk through any lesson or case.
