@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+*.pyc
+
+# Your own SOC lab progress and generated files (the lab recreates them)
+soc_lab/state.json
+soc_lab/my_fixes/
+soc_lab/reports/
+soc_lab/evidence/

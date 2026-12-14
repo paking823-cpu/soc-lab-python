@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SOC Lab</title>
+<meta name="description" content="Learn Python for cybersecurity, from zero to practical tools.">
+<meta name="theme-color" content="#070B07">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SOC Lab">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/vt323-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/plexmono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="iconbtn" id="backBtn" type="button" aria-label="Back to lessons" hidden>&lt;</button>
+  <div class="topbar-title" id="topTitle"><span class="prompt">$ </span>soclab</div>
+  <div class="topbar-progress" id="topProgress" aria-hidden="true"></div>
+</header>
+
+<main id="app" tabindex="-1">
+  <!-- Loading state: shown until app.js draws the first screen. -->
+  <section class="screen-state" id="bootScreen" role="status" aria-live="polite">
+    <p class="kicker">SOCLAB/OS v1.0</p>
+    <p class="big">Booting<span class="cursor"></span></p>
+    <p class="lines">&gt; loading lesson modules</p>
+    <div class="loading-bar" aria-hidden="true">[<span>##########</span>]</div>
+  </section>
+  <noscript>
+    <section class="screen-state error">
+      <p class="big">JavaScript is off</p>
+      <p class="lines">This app needs JavaScript. Turn it on in your browser settings, then reload.</p>
+    </section>
+  </noscript>
+</main>
+
+<nav class="tabbar" aria-label="Sections">
+  <a href="#/" data-tab="home">Lessons</a>
+  <a href="#/cheats" data-tab="cheats">Cheats</a>
+  <a href="#/soc" data-tab="soc">SOC</a>
+  <a href="#/lab" data-tab="lab">Lab</a>
+  <a href="#/start" data-tab="start">Start</a>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* Error state: if the app has not started after 8 seconds (a file failed to load),
+   replace the loading screen with a plain explanation and a retry button. */
+window.__bootTimer = setTimeout(function () {
+  if (window.__pysec) return;
+  var m = document.getElementById("app");
+  m.innerHTML = '<section class="screen-state error" role="alert">' +
+    '<p class="kicker">SOCLAB/OS</p><p class="big">Boot failed</p>' +
+    '<p class="lines">&gt; a program file did not load.\n&gt; check your connection, then retry.</p>' +
+    '<button class="btn primary fit" type="button" onclick="location.reload()">Retry</button></section>';
+}, 8000);
+</script>
+<script src="lessons.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
